@@ -1,4 +1,7 @@
 -- Migré depuis custom/keybinds.conf
+-- Fonction retournée : exécutée par hyprland.lua dans le submap "global"
+-- (voir la note dans hyprland_keybinds.lua).
+return function()
 
 hl.bind("CTRL+SUPER+Slash", hl.dsp.exec_cmd("xdg-open ~/.config/illogical-impulse/config.json"), { description = "Edit shell config" })
 hl.bind("CTRL+SUPER+ALT+Slash", hl.dsp.exec_cmd("xdg-open ~/.config/hypr/custom/keybinds.conf"), { description = "Edit extra keybinds" })
@@ -24,7 +27,9 @@ hl.bind("SUPER+ALT+j", hl.dsp.window.resize({ x = 0, y = 40 }),  { repeating = t
 
 hl.bind("SUPER+M", hl.dsp.global("quickshell:sidebarLeftToggle")) -- [hidden]
 hl.bind("CTRL+SUPER+B", hl.dsp.exec_cmd("hyprpanel toggleWindow bar-0"), { description = "Toggle bar" })
-hl.bind("SUPER+J", hl.dsp.window.swap(), { description = "Swap next" })
+-- window.swap() n'accepte que left/right/up/down (testé en instance imbriquée),
+-- pas de notion "next" native ; on retombe sur le dispatcher brut historique.
+hl.bind("SUPER+J", hl.dsp.exec_cmd("hyprctl dispatch swapnext"), { description = "Swap next" })
 hl.bind("CTRL+SUPER+J", hl.dsp.layout("swapsplit"), { description = "Swap split" })
 
 -- Screenshot
@@ -58,3 +63,5 @@ hl.bind("CTRL+SHIFT+SUPER+Delete", hl.dsp.exec_cmd("systemctl poweroff || loginc
 hl.bind("SUPER+Return", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "$TERMINAL" "kitty --config ~/.config/kitty/kitty.conf" "foot" "alacritty" "wezterm" "konsole" "kgx" "uxterm" "xterm"]]), { description = "Terminal" })
 hl.bind("SUPER+B", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "google-chrome-stable" "zen-browser" "firefox" "brave" "chromium" "microsoft-edge-stable" "opera" "librewolf"]]), { description = "Browser" })
 hl.bind("SUPER+C", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "zeditor" "zed" "code" "codium" "cursor" "zedit" "kate" "gnome-text-editor" "emacs" "command -v nvim && kitty -1 nvim" "command -v micro && kitty -1 micro"]]), { description = "Code editor" })
+
+end

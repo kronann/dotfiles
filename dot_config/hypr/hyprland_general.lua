@@ -180,23 +180,25 @@ hl.config({
 })
 
 -- Overview
--- NOTE: la configuration des plugins (hyprexpo, hyprbars) ne fait pas partie
--- des clés hl.config() documentées dans les stubs générés par Hyprland
--- lui-même (ces stubs ne connaissent que le coeur du compositeur, pas les
--- plugins tiers chargés dynamiquement). Ce mapping suit néanmoins le même
--- schéma que le reste de hl.config (clés identiques à l'ancien .conf) ;
--- vérifie `hyprctl configerrors` après le premier reload avec ce fichier.
-hl.config({
-    plugin = {
-        hyprexpo = {
-            columns = 3,
-            gap_size = 5,
-            bg_col = "rgb(000000)",
-            workspace_method = "first 1", -- [center/first] [workspace] e.g. first 1 or center m+1
+-- NOTE: comme pour hyprbars (voir hyprland_colors.lua), on protège la config
+-- du plugin hyprexpo avec un garde-fou : testé en instance imbriquée sans le
+-- plugin chargé, hl.config() se contente d'un warning "unknown config key"
+-- (contrairement à hl.plugin.X.method() qui plante), mais autant rester
+-- cohérent et éviter le bruit dans `hyprctl configerrors` si le plugin
+-- n'est pas encore chargé au moment du parsing.
+if hl.plugin.hyprexpo then
+    hl.config({
+        plugin = {
+            hyprexpo = {
+                columns = 3,
+                gap_size = 5,
+                bg_col = "rgb(000000)",
+                workspace_method = "first 1", -- [center/first] [workspace] e.g. first 1 or center m+1
 
-            enable_gesture = false, -- laptop touchpad, 4 fingers
-            -- gesture_distance = 300, -- désactivé dans l'original
-            -- gesture_positive = false, -- désactivé dans l'original
+                enable_gesture = false, -- laptop touchpad, 4 fingers
+                -- gesture_distance = 300, -- désactivé dans l'original
+                -- gesture_positive = false, -- désactivé dans l'original
+            },
         },
-    },
-})
+    })
+end

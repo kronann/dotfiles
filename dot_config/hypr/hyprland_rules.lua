@@ -16,13 +16,13 @@ hl.window_rule({ name = "xwayland-context-menu-noblur", match = { class = "^()$"
 hl.window_rule({ name = "float-blueberry",       match = { class = [[^(blueberry\.py)$]] }, float = true })
 hl.window_rule({ name = "float-guifetch",        match = { class = "^(guifetch)$" }, float = true }) -- FlafyDev/guifetch
 hl.window_rule({ name = "float-pavucontrol",     match = { class = "^(pavucontrol)$" }, float = true })
-hl.window_rule({ name = "size-pavucontrol",      match = { class = "^(pavucontrol)$" }, size = "45%" })
+hl.window_rule({ name = "size-pavucontrol",      match = { class = "^(pavucontrol)$" }, size = "45% 45%" })
 hl.window_rule({ name = "center-pavucontrol",    match = { class = "^(pavucontrol)$" }, center = true })
 hl.window_rule({ name = "float-pulseaudio",      match = { class = "^(org.pulseaudio.pavucontrol)$" }, float = true })
-hl.window_rule({ name = "size-pulseaudio",       match = { class = "^(org.pulseaudio.pavucontrol)$" }, size = "45%" })
+hl.window_rule({ name = "size-pulseaudio",       match = { class = "^(org.pulseaudio.pavucontrol)$" }, size = "45% 45%" })
 hl.window_rule({ name = "center-pulseaudio",     match = { class = "^(org.pulseaudio.pavucontrol)$" }, center = true })
 hl.window_rule({ name = "float-nm-editor",       match = { class = "^(nm-connection-editor)$" }, float = true })
-hl.window_rule({ name = "size-nm-editor",        match = { class = "^(nm-connection-editor)$" }, size = "45%" })
+hl.window_rule({ name = "size-nm-editor",        match = { class = "^(nm-connection-editor)$" }, size = "45% 45%" })
 hl.window_rule({ name = "center-nm-editor",      match = { class = "^(nm-connection-editor)$" }, center = true })
 hl.window_rule({ name = "float-plasmawindowed",  match = { class = ".*plasmawindowed.*" }, float = true })
 hl.window_rule({ name = "float-kcm",             match = { class = "kcm_.*" }, float = true })
@@ -31,7 +31,7 @@ hl.window_rule({ name = "float-welcome-title",   match = { title = ".*Welcome" }
 hl.window_rule({ name = "float-ii-settings",     match = { title = "^(illogical-impulse Settings)$" }, float = true })
 hl.window_rule({ name = "float-kde-portal",      match = { class = "org.freedesktop.impl.portal.desktop.kde" }, float = true })
 hl.window_rule({ name = "float-zotero",          match = { class = "^(Zotero)$" }, float = true })
-hl.window_rule({ name = "size-zotero",           match = { class = "^(Zotero)$" }, size = "45%" })
+hl.window_rule({ name = "size-zotero",           match = { class = "^(Zotero)$" }, size = "45% 45%" })
 
 -- Move
 -- kde-material-you-colors spawns a window when changing dark/light theme. This is to make sure it doesn't interfere at all.
@@ -49,7 +49,7 @@ local pipTitle = [[^([Pp]icture[-\s]?[Ii]n[-\s]?[Pp]icture)(.*)$]]
 hl.window_rule({ name = "pip-float",   match = { title = pipTitle }, float = true })
 hl.window_rule({ name = "pip-aspect",  match = { title = pipTitle }, keep_aspect_ratio = true })
 hl.window_rule({ name = "pip-move",   match = { title = pipTitle }, move = "73% 72%" })
-hl.window_rule({ name = "pip-size",   match = { title = pipTitle }, size = "25%" })
+hl.window_rule({ name = "pip-size",   match = { title = pipTitle }, size = "25% 25%" })
 hl.window_rule({ name = "pip-float2", match = { title = pipTitle }, float = true })
 hl.window_rule({ name = "pip-pin",    match = { title = pipTitle }, pin = true })
 
@@ -78,7 +78,7 @@ hl.window_rule({ name = "tearing-mc",    match = { title = ".*minecraft.*" }, im
 hl.window_rule({ name = "tearing-steam", match = { class = "^(steam_app).*" }, immediate = true })
 
 -- No shadow for tiled windows (matches windows that are not floating).
-hl.window_rule({ name = "noshadow-tiled", match = { floating = false }, no_shadow = true })
+hl.window_rule({ name = "noshadow-tiled", match = { float = false }, no_shadow = true })
 
 -- ######## Workspace rules ########
 hl.workspace_rule({ workspace = "special:special", gaps_out = 30 })

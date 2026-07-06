@@ -1,17 +1,16 @@
 -- Migré depuis hyprland/keybinds.conf
 --
--- IMPORTANT - changement de comportement assumé :
--- L'ancien hyprland.conf ouvrait un submap nommé "global" tout en haut
--- (`submap = global`) et n'en sortait jamais, uniquement pour permettre au
--- bind `catchall` de fonctionner ("This is required for catchall to work").
--- La doc Lua actuelle montre `hl.bind("catchall", ...)` fonctionner
--- directement à la racine, sans submap englobant, et le flag natif
--- `submap_universal` remplace ce genre de bricolage. J'ai donc choisi de
--- NE PAS reproduire ce submap "global" articifiel : tous les binds
--- ci-dessous sont enregistrés au niveau racine (submap par défaut), et le
--- bind catchall utilise juste ignore_mods+transparent+non_consuming.
--- À VÉRIFIER en priorité après bascule : le comportement d'annulation de
--- l'overview (Super tapé seul / relâché) qui dépend de ce catchall.
+-- Ancien comportement : hyprland.conf ouvrait un submap nommé "global" tout
+-- en haut (`submap = global`) et n'en sortait jamais, uniquement pour
+-- permettre au bind `catchall` de fonctionner. J'avais d'abord essayé de ne
+-- pas reproduire ce submap (la doc donne un exemple de `catchall` à la
+-- racine) mais testé en instance Hyprland imbriquée, Hyprland refuse
+-- clairement : "catchall keybinds are only allowed in submaps." Ce fichier
+-- ne fait donc qu'ENREGISTRER les binds (fonction retournée) ; c'est
+-- hyprland.lua qui les exécute à l'intérieur de hl.define_submap("global", ...)
+-- puis bascule dedans immédiatement, pour reproduire fidèlement l'ancien
+-- comportement.
+return function()
 
 --!
 --##! Shell
@@ -20,7 +19,7 @@ hl.bind("SUPER+SUPER_L", hl.dsp.global("quickshell:overviewToggleRelease"), { de
 hl.bind("SUPER+SUPER_R", hl.dsp.global("quickshell:overviewToggleRelease")) -- [hidden]
 hl.bind("SUPER+SUPER_L", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || fuzzel")) -- [hidden] Launcher (fallback)
 hl.bind("SUPER+SUPER_R", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || fuzzel")) -- [hidden] Launcher (fallback)
-hl.bind("SUPER+catchall", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt"), { ignore_mods = true, transparent = true, non_consuming = true }) -- [hidden]
+hl.bind("catchall", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt"), { ignore_mods = true, transparent = true, non_consuming = true }) -- [hidden]
 hl.bind("CTRL+SUPER_L", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
 hl.bind("CTRL+SUPER_R", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
 hl.bind("SUPER+mouse:272", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
@@ -233,3 +232,5 @@ hl.bind("CTRL+SHIFT+Escape", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/l
 -- Cursed stuff
 -- Make window not amogus large
 hl.bind("CTRL+SUPER+Backslash", hl.dsp.window.resize({ x = 640, y = 480, exact = true })) -- [hidden]
+
+end

@@ -15,21 +15,38 @@ return function()
 --!
 --##! Shell
 -- These absolutely need to be on top, or they won't work consistently
-hl.bind("SUPER+SUPER_L", hl.dsp.global("quickshell:overviewToggleRelease"), { description = "Toggle overview/launcher" })
-hl.bind("SUPER+SUPER_R", hl.dsp.global("quickshell:overviewToggleRelease")) -- [hidden]
-hl.bind("SUPER+SUPER_L", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || fuzzel")) -- [hidden] Launcher (fallback)
-hl.bind("SUPER+SUPER_R", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || fuzzel")) -- [hidden] Launcher (fallback)
-hl.bind("catchall", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt"), { ignore_mods = true, transparent = true, non_consuming = true }) -- [hidden]
-hl.bind("CTRL+SUPER_L", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("CTRL+SUPER_R", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER+mouse:272", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER+mouse:273", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER+mouse:274", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER+mouse:275", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER+mouse:276", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER+mouse:277", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER+mouse_up",   hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER+mouse_down", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- NOTE: bind sur un modificateur seul ("tap Super") - la doc Lua exige
+-- explicitement le flag `release = true` pour ce cas précis (voir
+-- "Binding modkeys only" dans le wiki), contrairement à l'ancien hyprlang
+-- où `bindid` (ignore_mods + description) suffisait. Trouvé en debug live
+-- après un reboot : sans ce flag, taper Super seul ne déclenchait rien.
+-- NOTE (2026-07-18): `quickshell:overviewToggleReleaseInterrupt` (le catchall
+-- + les binds CTRL+Super_L/R et souris ci-dessous) empêche
+-- `overviewToggleRelease` de s'afficher : le bind tire bien (confirmé via un
+-- bind de debug notify-send), mais dès que l'interrupt est actif, le tap
+-- Super seul ne montre plus rien. Probable auto-sabotage : catchall semble
+-- aussi matcher Super_L lui-même, pas seulement "une autre touche pressée
+-- pendant que Super est tenu" (voir la conversation du 2026-07-18).
+-- Décision : on vit sans cette protection anti-flicker pour l'instant (léger
+-- risque de clignotement de l'overview sur les combos Super+X) - le lanceur
+-- via tap Super seul est plus important. À revisiter plus tard si besoin :
+-- décommenter et bisecter lequel des binds ci-dessous est le vrai coupable.
+hl.bind("SUPER+SUPER_L", hl.dsp.global("quickshell:overviewToggleRelease"), { release = true, description = "Toggle overview/launcher" })
+hl.bind("SUPER+SUPER_R", hl.dsp.global("quickshell:overviewToggleRelease"), { release = true }) -- [hidden]
+hl.bind("SUPER+SUPER_L", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || fuzzel"), { release = true }) -- [hidden] Launcher (fallback)
+hl.bind("SUPER+SUPER_R", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || fuzzel"), { release = true }) -- [hidden] Launcher (fallback)
+-- DÉSACTIVÉ (voir note ci-dessus) :
+-- hl.bind("catchall", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt"), { ignore_mods = true, transparent = true, non_consuming = true }) -- [hidden]
+-- hl.bind("CTRL+SUPER_L", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("CTRL+SUPER_R", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("SUPER+mouse:272", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("SUPER+mouse:273", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("SUPER+mouse:274", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("SUPER+mouse:275", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("SUPER+mouse:276", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("SUPER+mouse:277", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("SUPER+mouse_up",   hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
+-- hl.bind("SUPER+mouse_down", hl.dsp.global("quickshell:overviewToggleReleaseInterrupt")) -- [hidden]
 
 hl.bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true }) -- [hidden]
 hl.bind("SUPER_R", hl.dsp.global("quickshell:workspaceNumber"), { ignore_mods = true }) -- [hidden]

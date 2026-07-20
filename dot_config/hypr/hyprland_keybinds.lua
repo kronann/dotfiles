@@ -240,7 +240,8 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 --##! Apps
 hl.bind("SUPER+T", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh  "${TERMINAL}" "kitty -1" "foot" "alacritty" "wezterm" "konsole" "kgx" "uxterm" "xterm"]])) -- [hidden] (terminal) (alt)
 hl.bind("CTRL+ALT+T", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "${TERMINAL}" "kitty -1" "foot" "alacritty" "wezterm" "konsole" "kgx" "uxterm" "xterm"]])) -- [hidden] (terminal) (pour les gens sous Ubuntu)
-hl.bind("SUPER+E", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "dolphin" "nautilus" "nemo" "thunar" "${TERMINAL}" "kitty -1 fish -c yazi"]]), { description = "File manager" })
+hl.bind("SUPER+E", hl.dsp.exec_cmd([[kitty -1 fish -c yazi]]), { description = "File manager (yazi)" })
+hl.bind("SUPER+SHIFT+E", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "dolphin" "nautilus" "nemo" "thunar" "${TERMINAL}" "kitty -1 fish -c yazi"]]), { description = "File manager" })
 hl.bind("SUPER+X", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "kate" "gnome-text-editor" "emacs"]]), { description = "Text editor" })
 hl.bind("CTRL+SUPER+V", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "pavucontrol-qt" "pavucontrol"]]), { description = "Volume mixer" })
 hl.bind("SUPER+I", hl.dsp.exec_cmd([[XDG_CURRENT_DESKTOP=gnome ~/.config/hypr/hyprland/scripts/launch_first_available.sh "qs -p ~/.config/quickshell/]] .. qsConfig .. [[/settings.qml" "systemsettings" "gnome-control-center" "better-control"]]), { description = "Settings app" })

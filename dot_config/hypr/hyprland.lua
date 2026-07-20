@@ -42,12 +42,33 @@ local registerCustomKeybinds = require("custom_keybinds")
 -- Hyprland (SEGV dans Config::Actions::setSubmap / CEventManager::postEvent,
 -- confirmé par un crash report obtenu en instance imbriquée) car l'event
 -- loop n'est pas encore prêt au moment du parsing initial de la config. On
--- reproduit donc fidèlement l'ancien `exec = hyprctl dispatch submap global`
--- : un hyprctl externe, asynchrone, qui n'a ce problème. Comme l'ancien
--- `exec` (pas `exec-once`), ceci tourne à CHAQUE reload, pas juste au
--- démarrage.
+-- passe donc par un hyprctl externe (hl.exec_cmd), asynchrone, qui n'a ce
+-- problème.
+--
+-- MAIS : appeler hl.exec_cmd() directement ICI (au parsing, donc à la
+-- création du ConfigManager) spawn le process hyprctl AVANT que le socket
+-- IPC du compositeur ne soit prêt à accepter des connexions (confirmé via
+-- les logs : "Executing hyprctl dispatch ..." apparaît bien avant "Creating
+-- the PointerManager/EventManager" et l'init du backend DRM). Le hyprctl
+-- externe échoue alors silencieusement à se connecter, et AUCUN bind n'est
+-- actif au démarrage (incident vécu deux fois : boot -> touche Super morte).
+--
+-- Fix : `hl.on("hyprland.start", ...)` a été essayé, mais le callback est
+-- rappelé lui aussi trop tôt (vérifié : même log "Executing hyprctl
+-- dispatch" avant "Creating the PointerManager/EventManager") — cet event
+-- signale que le socket Wayland (pour les clients graphiques) est prêt, pas
+-- que le socket de contrôle IPC de hyprctl l'est. On ne peut donc pas se
+-- fier à un event précis : on poll/retry le dispatch jusqu'à ce que le
+-- socket de contrôle réponde (max 10s), quel que soit le moment où il
+-- devient réellement disponible.
 hl.define_submap("global", function()
     registerHyprlandKeybinds()
     registerCustomKeybinds()
 end)
-hl.exec_cmd([[hyprctl dispatch 'hl.dsp.submap("global")']])
+
+local function activateGlobalSubmap()
+    hl.exec_cmd([[for i in $(seq 1 100); do hyprctl dispatch 'hl.dsp.submap("global")' 2>/dev/null && break; sleep 0.1; done]])
+end
+
+hl.on("hyprland.start", activateGlobalSubmap)
+hl.on("config.reloaded", activateGlobalSubmap)

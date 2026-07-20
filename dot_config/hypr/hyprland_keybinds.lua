@@ -61,7 +61,7 @@ hl.bind("SUPER+N", hl.dsp.global("quickshell:sidebarRightToggle"), { description
 hl.bind("SUPER+Slash", hl.dsp.global("quickshell:cheatsheetToggle"), { description = "Toggle cheatsheet" })
 hl.bind("SUPER+K", hl.dsp.global("quickshell:oskToggle"), { description = "Toggle on-screen keyboard" })
 hl.bind("SUPER+M", hl.dsp.global("quickshell:mediaControlsToggle"), { description = "Toggle media controls" })
-hl.bind("SUPER+G", hl.dsp.global("quickshell:crosshairToggle"), { description = "Toggle crosshair" })
+-- hl.bind("SUPER+G", hl.dsp.global("quickshell:crosshairToggle"), { description = "Toggle crosshair" }) -- [hidden] Dead: quickshell n'enregistre plus ce global shortcut (2026-07-20)
 hl.bind("CTRL+ALT+Delete", hl.dsp.global("quickshell:sessionToggle"), { description = "Toggle session menu" })
 -- hl.bind("SUPER+J", hl.dsp.global("quickshell:barToggle")) -- Toggle bar (désactivé dans l'original)
 hl.bind("CTRL+ALT+Delete", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill wlogout || wlogout -p layer-shell")) -- [hidden] Session menu (fallback)
@@ -77,18 +77,18 @@ hl.bind("SUPER+SHIFT+M", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SINK@ toggle")
 hl.bind("ALT+XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true }) -- [hidden]
 hl.bind("XF86AudioMicMute",  hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true }) -- [hidden]
 hl.bind("SUPER+ALT+M", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true, description = "Toggle mic" }) -- [hidden]
-hl.bind("CTRL+SUPER+T", hl.dsp.global("quickshell:wallpaperSelectorToggle"), { description = "Wallpaper selector" })
-hl.bind("CTRL+SUPER+ALT+T", hl.dsp.global("quickshell:wallpaperSelectorRandom"), { description = "Select random wallpaper" })
-hl.bind("CTRL+SUPER+T", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || ~/.config/quickshell/" .. qsConfig .. "/scripts/colors/switchwall.sh")) -- [hidden] Change wallpaper (fallback)
+-- hl.bind("CTRL+SUPER+T", hl.dsp.global("quickshell:wallpaperSelectorToggle"), { description = "Wallpaper selector" }) -- [hidden] Dead: quickshell n'enregistre plus ce global shortcut (2026-07-20), le fallback juste en-dessous fait déjà le travail
+-- hl.bind("CTRL+SUPER+ALT+T", hl.dsp.global("quickshell:wallpaperSelectorRandom"), { description = "Select random wallpaper" }) -- [hidden] Dead: quickshell n'enregistre plus ce global shortcut (2026-07-20), pas de fallback équivalent
+hl.bind("CTRL+SUPER+T", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || ~/.config/quickshell/" .. qsConfig .. "/scripts/colors/switchwall.sh"), { description = "Change wallpaper" }) -- [hidden]
 hl.bind("CTRL+SUPER+R", hl.dsp.exec_cmd("killall ags agsv1 gjs ydotool qs quickshell; qs -c " .. qsConfig .. " &"), { description = "Restart widgets" })
 
 --##! Utilities
 -- Screenshot, Record, OCR, Color picker, Clipboard history
 hl.bind("SUPER+V", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || cliphist list | fuzzel --match-mode fzf --dmenu | cliphist decode | wl-copy")) -- [hidden] Clipboard history >> clipboard (fallback)
 hl.bind("SUPER+Period", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || ~/.config/hypr/hyprland/scripts/fuzzel-emoji.sh copy")) -- [hidden] Emoji >> clipboard (fallback)
-hl.bind("SUPER+SHIFT+S", hl.dsp.global("quickshell:regionScreenshot"), { description = "Screen snip" })
--- hl.bind("SUPER+SHIFT+S", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pidof slurp || hyprshot --freeze --clipboard-only --mode region --silent")) -- [hidden] Screen snip (fallback) (désactivé dans l'original)
-hl.bind("SUPER+SHIFT+A", hl.dsp.global("quickshell:regionSearch"), { description = "Google Lens" })
+-- hl.bind("SUPER+SHIFT+S", hl.dsp.global("quickshell:regionScreenshot"), { description = "Screen snip" }) -- [hidden] Dead: quickshell n'enregistre plus ce global shortcut (2026-07-20), remplacé par le fallback hyprshot ci-dessous
+hl.bind("SUPER+SHIFT+S", hl.dsp.exec_cmd("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pidof slurp || hyprshot --freeze --clipboard-only --mode region --silent"), { description = "Screen snip" }) -- [hidden]
+-- hl.bind("SUPER+SHIFT+A", hl.dsp.global("quickshell:regionSearch"), { description = "Google Lens" }) -- [hidden] Dead: quickshell n'enregistre plus ce global shortcut (2026-07-20), pas de fallback équivalent
 -- OCR
 hl.bind("SUPER+SHIFT+T", hl.dsp.exec_cmd([[grim -g "$(slurp $SLURP_ARGS)" "tmp.png" && tesseract "tmp.png" - | wl-copy && rm "tmp.png"]]), { description = "Character recognition" }) -- [hidden]
 -- Color picker

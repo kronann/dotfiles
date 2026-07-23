@@ -28,7 +28,11 @@ hl.bind("SUPER+ALT+j", hl.dsp.window.resize({ x = 0, y = 40 }),  { repeating = t
 hl.bind("SUPER+M", hl.dsp.global("quickshell:sidebarLeftToggle")) -- [hidden]
 hl.bind("CTRL+SUPER+B", hl.dsp.exec_cmd("hyprpanel toggleWindow bar-0"), { description = "Toggle bar" })
 -- window.swap() n'accepte que left/right/up/down (testé en instance imbriquée),
--- pas de notion "next" native ; on retombe sur le dispatcher brut historique.
+-- pas de notion "next" native. Le dispatcher brut "swapnext" n'a pas
+-- d'équivalent dans hl.dsp (ni hl.dsp.window, ni exec_raw ne le supportent,
+-- testé), et `hyprctl dispatch swapnext` est cassé depuis la migration Lua
+-- (0.55+ parse l'argument de `dispatch` comme une expression Lua, pas comme
+-- un nom de dispatcher brut). Ce bind ne fait donc rien pour l'instant.
 hl.bind("SUPER+J", hl.dsp.exec_cmd("hyprctl dispatch swapnext"), { description = "Swap next" })
 hl.bind("CTRL+SUPER+J", hl.dsp.layout("swapsplit"), { description = "Swap split" })
 
@@ -57,7 +61,7 @@ hl.bind("ALT+Tab", hl.dsp.window.bring_to_top()) -- [hidden] bring it to the top
 -- Session
 hl.bind("SUPER+Escape", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Lock" })
 hl.bind("SUPER+CTRL+Escape", hl.dsp.exec_cmd("sleep 0.1 && systemctl suspend || loginctl suspend"), { locked = true, description = "Suspend system" })
-hl.bind("CTRL+SHIFT+ALT+SUPER+Delete", hl.dsp.exec_cmd("hyprctl dispatch exit"), { description = "Kill hyprland session" })
+hl.bind("CTRL+SHIFT+ALT+SUPER+Delete", hl.dsp.exit(), { description = "Kill hyprland session" })
 hl.bind("CTRL+SHIFT+SUPER+Delete", hl.dsp.exec_cmd("systemctl poweroff || loginctl poweroff"), { description = "Shutdown" })
 
 hl.bind("SUPER+Return", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "$TERMINAL" "kitty --config ~/.config/kitty/kitty.conf" "foot" "alacritty" "wezterm" "konsole" "kgx" "uxterm" "xterm"]]), { description = "Terminal" })

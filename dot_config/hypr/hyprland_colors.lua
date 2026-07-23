@@ -49,7 +49,7 @@ if hl.plugin.hyprbars then
     })
 
     -- example buttons (R -> L)
-    hl.plugin.hyprbars.add_button({ fg_color = "rgb(e0e2e8)", size = 13, icon = "󰖭", action = "hyprctl dispatch killactive" })
-    hl.plugin.hyprbars.add_button({ fg_color = "rgb(e0e2e8)", size = 13, icon = "󰖯", action = "hyprctl dispatch fullscreen 1" })
-    hl.plugin.hyprbars.add_button({ fg_color = "rgb(e0e2e8)", size = 13, icon = "󰖰", action = "hyprctl dispatch movetoworkspacesilent special" })
+    hl.plugin.hyprbars.add_button({ fg_color = "rgb(e0e2e8)", size = 13, icon = "󰖭", action = [[hyprctl dispatch 'hl.dsp.window.kill()']] })
+    hl.plugin.hyprbars.add_button({ fg_color = "rgb(e0e2e8)", size = 13, icon = "󰖯", action = [[hyprctl dispatch 'hl.dsp.window.fullscreen(1)']] })
+    hl.plugin.hyprbars.add_button({ fg_color = "rgb(e0e2e8)", size = 13, icon = "󰖰", action = [[hyprctl dispatch 'hl.dsp.window.move({workspace = "special", follow = false})']] })
 end

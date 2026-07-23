@@ -8,11 +8,26 @@ if [[ -z "${dispatcher}" || "${dispatcher}" == "--help" || "${dispatcher}" == "-
   exit 1
 fi
 if [[ "$1" == *"+"* || "$1" == *"-"* ]]; then ## Is this something like r+1 or -1?
-  hyprctl dispatch "${dispatcher}" "$1" ## $1 = workspace id since we shifted earlier.
+  target="\"$1\"" ## $1 = workspace id since we shifted earlier.
 elif [[ "$1" =~ ^[0-9]+$ ]]; then ## Is this just a number?
-  target_workspace=$(((($curr_workspace - 1) / 10 ) * 10 + $1))
-  hyprctl dispatch "${dispatcher}" "${target_workspace}"
+  target=$(((($curr_workspace - 1) / 10 ) * 10 + $1))
 else
- hyprctl dispatch "${dispatcher}" "$1" ## In case the target in a string, required for special workspaces.
- exit 1
+  target="\"$1\"" ## In case the target in a string, required for special workspaces.
 fi
+
+## Hyprland 0.55+ Lua config: `hyprctl dispatch DISPATCHER ARGS` (old 2-arg
+## CLI form) is now parsed as a Lua expression, not a "dispatcher, args" pair
+## — it must be a call to hl.dsp.*. Map the raw dispatcher names this script
+## is actually called with to their Lua equivalent; fall back to the old
+## 2-arg form for anything else.
+case "${dispatcher}" in
+  workspace)
+    hyprctl dispatch "hl.dsp.focus({workspace = ${target}})"
+    ;;
+  movetoworkspacesilent)
+    hyprctl dispatch "hl.dsp.window.move({workspace = ${target}, follow = false})"
+    ;;
+  *)
+    hyprctl dispatch "${dispatcher}" "$1"
+    ;;
+esac

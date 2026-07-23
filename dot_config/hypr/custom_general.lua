@@ -46,4 +46,9 @@ hl.config({
             scroll_factor = 0.5,
         },
     },
+
+    binds = {
+        -- Super+N sur le workspace N déjà actif -> retour au workspace précédent
+        workspace_back_and_forth = true,
+    },
 })

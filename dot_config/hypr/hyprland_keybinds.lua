@@ -202,9 +202,9 @@ hl.bind("CTRL+SUPER+Up",   hl.dsp.focus({ workspace = "r-5" })) -- [hidden]
 hl.bind("CTRL+SUPER+Down", hl.dsp.focus({ workspace = "r+5" })) -- [hidden]
 
 --##! Virtual machines
-hl.bind("SUPER+ALT+F1", hl.dsp.exec_cmd([[notify-send 'Entered Virtual Machine submap' 'Keybinds disabled. Hit Super+Alt+F1 to escape' -a 'Hyprland' && hyprctl dispatch submap virtual-machine]]), { description = "Disable keybinds" })
+hl.bind("SUPER+ALT+F1", hl.dsp.exec_cmd([[notify-send 'Entered Virtual Machine submap' 'Keybinds disabled. Hit Super+Alt+F1 to escape' -a 'Hyprland' && hyprctl dispatch 'hl.dsp.submap("virtual-machine")']]), { description = "Disable keybinds" })
 hl.define_submap("virtual-machine", function()
-    hl.bind("SUPER+ALT+F1", hl.dsp.exec_cmd([[notify-send 'Exited Virtual Machine submap' 'Keybinds re-enabled' -a 'Hyprland' && hyprctl dispatch submap reset]])) -- [hidden]
+    hl.bind("SUPER+ALT+F1", hl.dsp.exec_cmd([[notify-send 'Exited Virtual Machine submap' 'Keybinds re-enabled' -a 'Hyprland' && hyprctl dispatch 'hl.dsp.submap("reset")']])) -- [hidden]
 end)
 
 --!

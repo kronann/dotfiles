@@ -1,7 +1,7 @@
 -- Migré depuis custom/general.conf
 
 hl.monitor({ output = "DP-3",  mode = "3840x2160@144", position = "0x0",     scale = 1.25 })
-hl.monitor({ output = "eDP-2", mode = "2880x1800@120",  position = "384x1728", scale = 1.25 }) -- 384 Y = 2160÷1.25 = 1728
+hl.monitor({ output = "eDP-1", mode = "2880x1800@120",  position = "384x1728", scale = 1.25 }) -- 384 Y = 2160÷1.25 = 1728
 
 hl.workspace_rule({ workspace = "2", monitor = "DP-2",  default = true })
 hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
@@ -38,6 +38,7 @@ hl.config({
 
         follow_mouse = 1,
         off_window_axis_events = 2,
+        sensitivity            = 0.5,
 
         touchpad = {
             natural_scroll = false,

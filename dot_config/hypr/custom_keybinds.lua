@@ -4,7 +4,7 @@
 return function()
 
 hl.bind("CTRL+SUPER+Slash", hl.dsp.exec_cmd("xdg-open ~/.config/illogical-impulse/config.json"), { description = "Edit shell config" })
-hl.bind("CTRL+SUPER+ALT+Slash", hl.dsp.exec_cmd("xdg-open ~/.config/hypr/custom/keybinds.conf"), { description = "Edit extra keybinds" })
+hl.bind("CTRL+SUPER+ALT+Slash", hl.dsp.exec_cmd([[${TERMINAL} -e ${EDITOR} ~/.config/hypr/custom_keybinds.lua]]), { description = "Edit extra keybinds" })
 
 hl.bind("SUPER+backspace", hl.dsp.exec_cmd("hyprpanel t dashboardmenu"), { description = "open Menu" })
 hl.bind("XF86Launch1", hl.dsp.exec_cmd("rog-control-center"), { description = "open Rog center" })

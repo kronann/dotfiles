@@ -1,10 +1,14 @@
 -- Migré depuis custom/general.conf
 
-hl.monitor({ output = "DP-3",  mode = "3840x2160@144", position = "0x0",     scale = 1.25 })
-hl.monitor({ output = "eDP-1", mode = "2880x1800@120",  position = "384x1728", scale = 1.25 }) -- 384 Y = 2160÷1.25 = 1728
+-- Match par description plutôt que par nom de port (DP-2/DP-3/...) : le nom
+-- change selon le câble/hub utilisé, la description du moniteur non.
+local externalMonitor = "desc:Beihai Century Joint Innovation Technology Co.Ltd P2710V MAX"
 
-hl.workspace_rule({ workspace = "2", monitor = "DP-2",  default = true })
-hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
+hl.monitor({ output = externalMonitor, mode = "3840x2160@144", position = "0x0",     scale = 1.25 })
+hl.monitor({ output = "eDP-1",         mode = "2880x1800@120", position = "576x1728", scale = 1.5 }) -- X = (3072 - 2880/1.5)/2 = 576, Y = 2160÷1.25 = 1728
+
+hl.workspace_rule({ workspace = "2", monitor = externalMonitor, default = true })
+hl.workspace_rule({ workspace = "1", monitor = "eDP-1",         default = true })
 
 hl.window_rule({
     name = "custom-steam-immediate",

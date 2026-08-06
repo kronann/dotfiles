@@ -7,8 +7,19 @@ local externalMonitor = "desc:Beihai Century Joint Innovation Technology Co.Ltd 
 hl.monitor({ output = externalMonitor, mode = "3840x2160@144", position = "0x0",     scale = 1.25 })
 hl.monitor({ output = "eDP-1",         mode = "2880x1800@120", position = "576x1728", scale = 1.5 }) -- X = (3072 - 2880/1.5)/2 = 576, Y = 2160÷1.25 = 1728
 
-hl.workspace_rule({ workspace = "2", monitor = externalMonitor, default = true })
-hl.workspace_rule({ workspace = "1", monitor = "eDP-1",         default = true })
+-- Écran externe : workspaces 4 et 5 uniquement, tout le reste reste sur le laptop.
+-- Va jusqu'à 20 (pas juste 10) car les binds/gestes de navigation relative
+-- (molette, Page_Up/Down, swipe 3 doigts -> workspace "+1"/"-1") appellent
+-- Hyprland directement et peuvent créer un workspace 11+ si on dépasse 10,
+-- sans passer par workspace_action.sh ni par ces règles.
+for i = 1, 20 do
+    local ws = tostring(i)
+    if i == 4 or i == 5 then
+        hl.workspace_rule({ workspace = ws, monitor = externalMonitor, default = (i == 4) })
+    else
+        hl.workspace_rule({ workspace = ws, monitor = "eDP-1", default = (i == 1) })
+    end
+end
 
 hl.window_rule({
     name = "custom-steam-immediate",

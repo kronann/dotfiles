@@ -1,9 +1,11 @@
 "$schema" = "https://starship.rs/config-schema.json"
 
-# Each block carries its own caps, so a module that has nothing to show leaves no stray arrow
+# Nerd Font glyphs are written as \u escapes so editors and tools cannot drop them.
+# Rounded caps:  (left) and  (right). Each block carries its own caps,
+# so a module that has nothing to show leaves no stray cap.
 format = """
 $username$hostname\
-[](fg:dir)$os$directory[](fg:dir)\
+[](fg:dir)$os$directory[](fg:dir)\
 $git_branch$git_status$git_state\
 $nodejs$bun$deno$python$java$kotlin$golang$rust$ruby$php$lua$dotnet\
 $kubernetes${custom.azure}$aws\
@@ -27,10 +29,10 @@ success_symbol = "[❯](bold fg:git)"
 error_symbol   = "[❯](bold fg:host)"
 
 [username]
-format = "[](fg:host)[ $user ](fg:text bg:host)[](fg:host) "
+format = "[](fg:host)[ $user ](fg:text bg:host)[](fg:host) "
 
 [hostname]
-format = "[](fg:host)[ 󰒋 $hostname ](fg:text bg:host)[](fg:host) "
+format = "[](fg:host)[\U000f048b $hostname ](fg:text bg:host)[](fg:host) "
 
 [os]
 disabled = false
@@ -38,89 +40,90 @@ style    = "fg:text bg:dir"
 format   = "[$symbol]($style)"
 
 [os.symbols]
-Macos = " "
-Arch  = " "
-Linux = " "
+Macos = " "
+Arch  = " "
+Linux = " "
 
 [directory]
 truncate_to_repo  = false
 style             = "fg:text bg:dir"
-format            = "[ $path ]($style)[$read_only]($style)"
-read_only         = "󰌾 "
+format            = "[ $path ]($style)[$read_only]($style)"
+home_symbol       = "~"
+read_only         = "\U000f033e "
 truncation_length = 4
 truncation_symbol = "…/"
 
 [git_branch]
-symbol = ""
-format = " [](fg:git)[ $symbol $branch](fg:text bg:git)"
+symbol = ""
+format = " [](fg:git)[$symbol $branch](fg:text bg:git)"
 
 [git_status]
-format     = "[( $all_status$ahead_behind) ](fg:text bg:git)[](fg:git)"
-conflicted = "=$count"
-stashed    = "\\$$count"
-deleted    = "✘$count"
-renamed    = "»$count"
-modified   = "!$count"
-staged     = "+$count"
-untracked  = "?$count"
-ahead      = "⇡$count"
-behind     = "⇣$count"
-diverged   = "⇡$ahead_count⇣$behind_count"
+format     = "[( $all_status$ahead_behind) ](fg:text bg:git)[](fg:git)"
+conflicted = "$count"
+stashed    = "$count"
+deleted    = "$count"
+renamed    = "$count"
+modified   = "$count"
+staged     = "$count"
+untracked  = "$count"
+ahead      = "$count"
+behind     = "$count"
+diverged   = "$ahead_count$behind_count"
 
 [git_state]
-format = " [](fg:host)[ $state( $progress_current/$progress_total) ](fg:text bg:host)[](fg:host)"
+format = " [](fg:host)[ $state( $progress_current/$progress_total) ](fg:text bg:host)[](fg:host)"
 
 [cmd_duration]
 min_time = 2000
-format   = " [](fg:time)[ 󰔟 $duration ](fg:text bg:time)[](fg:time)"
+format   = " [](fg:time)[\U000f051b $duration ](fg:text bg:time)[](fg:time)"
 
 [nodejs]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [bun]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = "\U000f0cd3"
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [deno]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [python]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version)( \\($virtualenv\\)) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version)( \\($virtualenv\\)) ](fg:text bg:lang)[](fg:lang)"
 
 [java]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [kotlin]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [golang]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [rust]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [ruby]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [php]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [lua]
-symbol = ""
-format = " [](fg:lang)[ $symbol( $version) ](fg:text bg:lang)[](fg:lang)"
+symbol = ""
+format = " [](fg:lang)[$symbol( $version) ](fg:text bg:lang)[](fg:lang)"
 
 [dotnet]
-symbol = "󰪮"
-format = " [](fg:lang)[ $symbol( $version)( 󰓾 $tfm) ](fg:text bg:lang)[](fg:lang)"
+symbol = "\U000f0aae"
+format = " [](fg:lang)[$symbol( $version)( \U000f04fe $tfm) ](fg:text bg:lang)[](fg:lang)"
 
 # Cloud contexts are global, so they only show in infra projects
 [kubernetes]
@@ -128,19 +131,19 @@ disabled          = false
 detect_extensions = ["tf", "bicep"]
 detect_files      = ["Chart.yaml", "kustomization.yaml", "helmfile.yaml", "skaffold.yaml"]
 detect_folders    = [".terraform", "charts", "k8s"]
-symbol   = "󱃾"
-format   = " [](fg:cloud)[ $symbol $context( \\($namespace\\)) ](fg:text bg:cloud)[](fg:cloud)"
+symbol            = "\U000f10fe"
+format            = " [](fg:cloud)[$symbol $context( \\($namespace\\)) ](fg:text bg:cloud)[](fg:cloud)"
 
 [aws]
-symbol = ""
-format = " [](fg:cloud)[ $symbol( $profile)( \\($region\\)) ](fg:text bg:cloud)[](fg:cloud)"
+symbol = ""
+format = " [](fg:cloud)[$symbol( $profile)( \\($region\\)) ](fg:text bg:cloud)[](fg:cloud)"
 
 # The built-in azure module cannot be limited to some folders; azureProfile.json starts with a BOM
 [custom.azure]
 detect_extensions = ["tf", "bicep"]
 detect_files      = ["Chart.yaml", "kustomization.yaml", "helmfile.yaml", "skaffold.yaml"]
 detect_folders    = [".terraform", "charts", "k8s"]
-command = "sed '1s/^\\xEF\\xBB\\xBF//' ~/.azure/azureProfile.json | jq -r '.subscriptions[] | select(.isDefault) | .name' 2>/dev/null"
-shell   = ["sh"]
-symbol  = "󰠅"
-format  = " [](fg:cloud)[ $symbol $output ](fg:text bg:cloud)[](fg:cloud)"
+command           = "sed '1s/^\\xEF\\xBB\\xBF//' ~/.azure/azureProfile.json | jq -r '.subscriptions[] | select(.isDefault) | .name' 2>/dev/null"
+shell             = ["sh"]
+symbol            = "\U000f0805"
+format            = " [](fg:cloud)[$symbol $output ](fg:text bg:cloud)[](fg:cloud)"

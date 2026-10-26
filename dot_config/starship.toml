@@ -40,7 +40,7 @@ style    = "fg:text bg:dir"
 format   = "[$symbol]($style)"
 
 [os.symbols]
-Macos = " "
+Macos = ""
 Arch  = " "
 Linux = " "
 

@@ -1,0 +1,18 @@
+# Bigger image previews, so toggle-pane max-preview actually shows a larger image
+[preview]
+max_width  = 1600
+max_height = 1600
+
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_previewers]]
+url = "*.md"
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'

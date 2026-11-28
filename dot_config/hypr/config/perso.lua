@@ -47,6 +47,9 @@ hl.config({
     },
 })
 
+-- Super+N sur le workspace deja actif -> retour au workspace precedent
+hl.config({ binds = { workspace_back_and_forth = true } })
+
 -- Selection + clic milieu pour coller (CachyOS le desactive dans misc.lua)
 hl.config({ misc = { middle_click_paste = true } })
 

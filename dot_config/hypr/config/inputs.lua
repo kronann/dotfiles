@@ -14,4 +14,4 @@ hl.config({
 -- perso : workspaces a 3 doigts (comme avant). Supprime : 3 doigts bas = close,
 -- 3 doigts gauche = float (rendaient les fenetres flottantes / les fermaient).
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.gesture({ fingers = 3, direction = "up",         action = "fullscreen" })
+hl.gesture({ fingers = 3, direction = "up",         action = "fullscreen", mode = "maximize" }) -- perso : plein fenetre (comme Super+D)

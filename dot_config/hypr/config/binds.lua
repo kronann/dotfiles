@@ -137,17 +137,29 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-cen
 ---- WORKSPACES & MONITORS ----
 -------------------------------
 
--- Focus on monitors
-hl.bind(mainMod .. " + " .. digitCode(1), hl.dsp.focus({ monitor = MONITOR1 }))
-hl.bind(mainMod .. " + " .. digitCode(2), hl.dsp.focus({ monitor = MONITOR2 }))
-hl.bind(mainMod .. " + " .. digitCode(3), hl.dsp.focus({ monitor = MONITOR3 }))
-
--- Focus on workspace number
--- Absolute
+-- perso (comme avant) : Super+N = aller au workspace N,
+-- Super+Alt+N = envoyer la fenetre au workspace N sans la suivre.
+-- (remplace les binds CachyOS "focus monitor" et "Super+Alt+N = focus workspace")
 for i = 1, NUM_WPM do
     local key = i % 10
-    hl.bind(mainMod .. " + ALT + " .. digitCode(key), hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + " .. digitCode(key),         hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + ALT + " .. digitCode(key),   hl.dsp.window.move({ workspace = i, follow = false }))
 end
+
+-- perso : Super seul (tap) = launcher Noctalia
+hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"), { release = true })
+
+-- perso : Super+Ctrl+h/j/k/l = deplacer la fenetre (j = haut, k = bas, comme avant)
+hl.bind(mainMod .. " + CONTROL + h", hl.dsp.window.move({ direction = "l" }))
+hl.bind(mainMod .. " + CONTROL + l", hl.dsp.window.move({ direction = "r" }))
+hl.bind(mainMod .. " + CONTROL + j", hl.dsp.window.move({ direction = "u" }))
+hl.bind(mainMod .. " + CONTROL + k", hl.dsp.window.move({ direction = "d" }))
+
+-- perso : Super+Alt+h/j/k/l = redimensionner
+hl.bind(mainMod .. " + ALT + h", hl.dsp.window.resize({ x = -40, y = 0 }), { repeating = true })
+hl.bind(mainMod .. " + ALT + l", hl.dsp.window.resize({ x = 40,  y = 0 }), { repeating = true })
+hl.bind(mainMod .. " + ALT + k", hl.dsp.window.resize({ x = 0, y = -40 }), { repeating = true })
+hl.bind(mainMod .. " + ALT + j", hl.dsp.window.resize({ x = 0, y = 40 }),  { repeating = true })
 -- Relative
 for i = 1, NUM_WPM do
     local key = i % 10

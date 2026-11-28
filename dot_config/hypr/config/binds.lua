@@ -18,6 +18,8 @@ end
 hl.bind(mainMod .. " + Escape",         hl.dsp.exec_cmd(noctCall .. "session lock"))
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind("ALT + F4",                     hl.dsp.window.close())
+-- perso : Super+Ctrl+Echap = verrouiller puis mise en veille (comme avant)
+hl.bind(mainMod .. " + CONTROL + Escape", hl.dsp.exec_cmd(noctCall .. "session lock-and-suspend"), { locked = true })
 hl.bind(mainMod .. " + Q",           hl.dsp.window.close())
 hl.bind(mainMod .. " + ALT + Space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D",           hl.dsp.window.fullscreen({ mode = 1 }))

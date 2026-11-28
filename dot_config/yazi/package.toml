@@ -48,5 +48,10 @@ use = "yazi-rs/plugins:piper"
 rev = "e0bbd20"
 hash = "d1e0499cae5f3aeb628c267616d4b682"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:mount"
+rev = "1ef5fe0"
+hash = "f0dcc0ea71d5c59ce0d527f4b8a3937b"
+
 [flavor]
 deps = []

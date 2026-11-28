@@ -1,7 +1,7 @@
 -- Hyprland default apps
 
 TERMINAL     = "kitty"
-FILE_MANAGER = "thunar"
+FILE_MANAGER = "dolphin"
 BROWSER      = "brave"
 EDITOR       = "kitty -e micro"
 CALCULATOR   = "gnome-calculator"

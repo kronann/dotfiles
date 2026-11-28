@@ -1,0 +1,18 @@
+// Greeting fish : court, sans logo. Lance par fish_greeting (config.fish).
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": { "type": "none" },
+  "modules": [
+    // detection PCI uniquement : ne reveille pas la RTX (reste en D3cold)
+    { "type": "gpu", "detectionMethod": "pci", "driverSpecific": false },
+    {
+      "type": "command",
+      "key": "Mode GPU",
+      "text": "d=/sys/bus/platform/devices/asus-nb-wmi; if [ \"$(cat $d/dgpu_disable)\" = 1 ]; then m='Integrated (RTX coupee)'; elif [ \"$(cat $d/gpu_mux_mode)\" = 0 ]; then m='Ultimate (RTX seule)'; else m='Hybrid'; fi; s=$(cat /sys/bus/pci/devices/0000:01:00.0/power_state 2>/dev/null); case $s in D3cold) e='RTX en veille';; '') e='';; *) e='RTX active';; esac; echo \"$m${e:+ - $e}\""
+    },
+    "battery",
+    { "type": "disk", "folders": "/" },
+    "localip",
+    "memory"
+  ]
+}

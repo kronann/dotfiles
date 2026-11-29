@@ -18,6 +18,10 @@ end
 hl.bind(mainMod .. " + Escape",         hl.dsp.exec_cmd(noctCall .. "session lock"))
 hl.bind(mainMod .. " + Delete",         hl.dsp.window.kill())
 hl.bind("ALT + F4",                     hl.dsp.window.close())
+-- perso : touche ROG / M4 = rog-control-center (le code exact varie selon le modele ASUS)
+for _, k in ipairs({ "XF86Launch1", "XF86Launch2", "XF86Launch3", "XF86Launch4" }) do
+    hl.bind(k, hl.dsp.exec_cmd(launchPrefix .. "rog-control-center"))
+end
 -- perso : Super+Ctrl+Echap = verrouiller puis mise en veille (comme avant)
 hl.bind(mainMod .. " + CONTROL + Escape", hl.dsp.exec_cmd(noctCall .. "session lock-and-suspend"), { locked = true })
 hl.bind(mainMod .. " + Q",           hl.dsp.window.close())

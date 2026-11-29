@@ -141,11 +141,11 @@ inactive_pill_size = 1.0
 pill_scale = 0.80
 show_labels = false
 
-# perso : workspaces avec nombre de fenetres (remplace le widget "workspaces")
+# perso : workspaces avec icones des applis ("count" = nombre) (remplace le widget "workspaces")
 [widget.taskbar]
 type = "taskbar"
 group_by_workspace = true
-workspace_group_content = "count"
+workspace_group_content = "icons"
 
 [widget.battery]
 type = "battery"

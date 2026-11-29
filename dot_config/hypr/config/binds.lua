@@ -131,11 +131,11 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"),
 -------------------
 
 -- Screen Capture (perso)
--- Super+Shift+S : zone -> presse-papiers + fichier (~/Pictures/Screenshots)
+-- Super+Shift+S : zone -> presse-papiers uniquement
 -- Super+Shift+A : zone -> swash (annoter)
 -- Super+Shift+T : OCR d'une zone -> texte copie (tesseract)
 -- Super+Shift+C : selecteur de couleur
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(noctCall .. "screenshot-region --copy-to-clipboard --save-to-file --no-pipe-to-command"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(noctCall .. "screenshot-region --copy-to-clipboard --no-save-to-file --no-pipe-to-command"))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(noctCall .. "screenshot-region --pipe-to-command --no-copy-to-clipboard --no-save-to-file"))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd([[sh -c 'g=$(slurp) || exit; grim -g "$g" - | tesseract stdin stdout -l eng+fra+jpn 2>/dev/null | wl-copy']]))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))

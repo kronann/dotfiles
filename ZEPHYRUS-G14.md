@@ -16,7 +16,7 @@ reperes par un commentaire `perso`.
 - **Paquets** : `sudo pacman -S ttf-firacode-nerd yazi zed neovide tesseract tesseract-data-{eng,fra,jpn} gpu-screen-recorder`
 - **Plugin Hyprland** : `sudo pacman -S hyprpm`, puis `hyprpm update`, `hyprpm add https://github.com/raybbian/hyprtasking`, `hyprpm enable hyprtasking`. Relancer `hyprpm update` apres chaque mise a jour de Hyprland.
 - **Plugins yazi** : `ya pkg install`
-- **nvm** : installer fisher, puis `fisher update` (lit `fish_plugins`)
+- **nvm** : installer fisher, puis `fisher update` (lit `fish_plugins`), puis `nvm install lts` et `set -U nvm_default_version lts` (`latest` peut installer une alpha ; sans version par defaut, npm vise `/usr/lib` et echoue)
 - **Navigateur par defaut** : `env -u BROWSER xdg-settings set default-web-browser brave-browser.desktop`
 - **Plugins Noctalia** : `noctalia msg plugins enable blackbartblues/keymap`
   et `noctalia msg plugins enable noctalia/screen_recorder`

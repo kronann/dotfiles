@@ -23,5 +23,5 @@ hl.gesture({ fingers = 3, direction = "down", action = function()
 end })
 -- les gestes du plugin interceptent tous les swipes 3 doigts : coupes (option connue seulement si le plugin est charge)
 if hl.plugin.hyprtasking then
-    hl.config({ plugin = { hyprtasking = { gestures = { enabled = false }, grid = { rows = 2, cols = 3 } } } })
+    hl.config({ plugin = { hyprtasking = { bg_color = 0xff000000, gestures = { enabled = false }, grid = { rows = 2, cols = 3 } } } })
 end

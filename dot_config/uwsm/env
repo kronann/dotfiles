@@ -21,3 +21,7 @@ unset GBM_BACKEND
 # perso : session graphique seulement (TTY/SSH gardent leur editeur)
 export EDITOR=neovide
 export VISUAL=neovide
+
+# perso : saisie japonaise (XWayland + Qt ; GTK/kitty passent par le protocole Wayland)
+export XMODIFIERS=@im=fcitx
+export QT_IM_MODULES="wayland;fcitx"

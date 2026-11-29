@@ -130,10 +130,18 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"),
 ---- UTILITIES ----
 -------------------
 
--- Screen Capture
-hl.bind(mainMod .. " + P",     hl.dsp.exec_cmd("hyprpicker -a -n"))
-hl.bind("Print",               hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscreen"))
+-- Screen Capture (perso)
+-- Super+Shift+S : zone -> presse-papiers + fichier (~/Pictures/Screenshots)
+-- Super+Shift+A : zone -> swash (annoter)
+-- Super+Shift+T : OCR d'une zone -> texte copie (tesseract)
+-- Super+Shift+C : selecteur de couleur
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(noctCall .. "screenshot-region --copy-to-clipboard --save-to-file --no-pipe-to-command"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(noctCall .. "screenshot-region --pipe-to-command --no-copy-to-clipboard --no-save-to-file"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd([[sh -c 'g=$(slurp) || exit; grim -g "$g" - | tesseract stdin stdout -l eng+fra+jpn 2>/dev/null | wl-copy']]))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))
+-- Super+Shift+R : demarrer / arreter l'enregistrement video (plugin Noctalia screen_recorder)
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(noctCall .. "plugin noctalia/screen_recorder:service all toggle"))
+hl.bind("Print",                   hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
 
 -- Theming and Wallpaper
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"))
@@ -189,7 +197,6 @@ hl.bind(mainMod .. " + CONTROL + mouse_up",   hl.dsp.focus({ workspace = "m-1" }
 hl.bind(mainMod .. " + CONTROL + mouse_down", hl.dsp.focus({ workspace = "m+1" }))
 
 -- Special workspace (scratchpad)
--- perso : Super+Shift+S = capture de zone (comme avant), envoi au scratchpad deplace sur Super+Alt+S
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
+-- perso : Super+Shift+S = capture (voir Screen Capture), envoi au scratchpad deplace sur Super+Alt+S
 hl.bind(mainMod .. " + ALT + S",   hl.dsp.window.move({ workspace = "special" }))
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special())

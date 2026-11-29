@@ -90,6 +90,11 @@ hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "m+1" }), { description =
 hl.bind("SUPER + S", hl.dsp.workspace.toggle_special(), { description = "Afficher / masquer le scratchpad" })
 hl.bind("SUPER + ALT + S", hl.dsp.window.move({ workspace = "special" }), { description = "Envoyer au scratchpad" })
 
+hl.bind("SUPER + SHIFT + code:10", hl.dsp.window.move({ monitor = "eDP-1" }), { description = "Envoyer la fenetre sur le portable" })
+hl.bind("SUPER + SHIFT + code:11", hl.dsp.window.move({ monitor = "desc:Beihai Century Joint Innovation Technology Co.Ltd P2710V MAX" }), { description = "Envoyer la fenetre sur l'ecran externe" })
+hl.bind("SUPER + SHIFT + mouse_up", hl.dsp.window.move({ monitor = "-1" }), { description = "Envoyer a l'ecran precedent (molette)" })
+hl.bind("SUPER + SHIFT + mouse_down", hl.dsp.window.move({ monitor = "+1" }), { description = "Envoyer a l'ecran suivant (molette)" })
+
 -- 5. Captures
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(noctCall .. "screenshot-region --copy-to-clipboard --no-save-to-file --no-pipe-to-command"), { description = "Capture zone -> presse-papiers" })
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(noctCall .. "screenshot-region --pipe-to-command --no-copy-to-clipboard --no-save-to-file"), { description = "Capture zone -> annoter (swash)" })

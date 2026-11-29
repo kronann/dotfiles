@@ -173,3 +173,7 @@ started = [ "~/.config/noctalia/power-profile.sh" ]
 battery_charging = [ "~/.config/noctalia/power-profile.sh" ]
 battery_plugged = [ "~/.config/noctalia/power-profile.sh" ]
 battery_discharging = [ "~/.config/noctalia/power-profile.sh" ]
+
+# perso : luminosite de l ecran externe (DDC/CI)
+[brightness]
+enable_ddcutil = true

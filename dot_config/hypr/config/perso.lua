@@ -54,12 +54,18 @@ hl.config({ binds = { workspace_back_and_forth = true } })
 -- Selection + clic milieu pour coller (CachyOS le desactive dans misc.lua)
 hl.config({ misc = { middle_click_paste = true } })
 
--- 5 workspaces persistants (1-3 deja definis dans workspaces.lua)
-hl.workspace_rule({ workspace = "4", monitor = MONITOR1, persistent = true })
-hl.workspace_rule({ workspace = "5", monitor = MONITOR1, persistent = true })
+-- Ecran externe reconnu par sa description : le nom du port change selon le cable/hub
+local externe = "desc:Beihai Century Joint Innovation Technology Co.Ltd P2710V MAX"
+
+-- Workspaces 1-3 sur le portable, 4-5 sur l'externe
+for i = 1, 5 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = i <= 3 and "eDP-1" or externe, default = i == 1 or i == 4, persistent = true })
+end
 
 -- Brave toujours sur le workspace 2
 hl.window_rule({ name = "brave-workspace", match = { class = "^(brave-browser)$" }, workspace = "2" })
 
 -- Ecran interne OLED 2880x1800@120, scale 1.875 (CachyOS mettait 2 en auto)
-hl.monitor({ output = "eDP-1", mode = "2880x1800@120", position = "0x0", scale = 1.875 })
+-- place sous l'externe, centre : x = (3840/1.25 - 2880/1.875) / 2, y = 2160/1.25
+hl.monitor({ output = "eDP-1", mode = "2880x1800@120", position = "768x1728", scale = 1.875 })
+hl.monitor({ output = externe, mode = "3840x2160@144", position = "0x0", scale = 1.25 })

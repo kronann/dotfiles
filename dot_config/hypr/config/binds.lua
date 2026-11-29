@@ -70,6 +70,7 @@ hl.bind("SUPER + code:11", hl.dsp.focus({ workspace = 2 }), { description = "Wor
 hl.bind("SUPER + code:12", hl.dsp.focus({ workspace = 3 }), { description = "Workspace 3 (re-appui = precedent)" })
 hl.bind("SUPER + code:13", hl.dsp.focus({ workspace = 4 }), { description = "Workspace 4 (re-appui = precedent)" })
 hl.bind("SUPER + code:14", hl.dsp.focus({ workspace = 5 }), { description = "Workspace 5 (re-appui = precedent)" })
+hl.bind("SUPER + G", hl.dsp.focus({ workspace = "name:gaming" }), { description = "Workspace gaming (jeux)" })
 hl.bind("SUPER + ALT + code:10", hl.dsp.window.move({ workspace = 1, follow = false }), { description = "Envoyer la fenetre au workspace 1" })
 hl.bind("SUPER + ALT + code:11", hl.dsp.window.move({ workspace = 2, follow = false }), { description = "Envoyer la fenetre au workspace 2" })
 hl.bind("SUPER + ALT + code:12", hl.dsp.window.move({ workspace = 3, follow = false }), { description = "Envoyer la fenetre au workspace 3" })

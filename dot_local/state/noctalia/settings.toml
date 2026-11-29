@@ -56,3 +56,7 @@ enabled = [ "blackbartblues/keymap", "noctalia/screen_recorder" ]
 copy_to_clipboard = true
 directory = "/home/greg/Pictures/Screenshots"
 save_to_file = true
+
+[theme]
+mode = "auto"
+pure_black_dark = true

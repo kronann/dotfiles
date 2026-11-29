@@ -2,9 +2,9 @@
 ui_scale = 1.20
 
 [bar.default]
-center = [ "workspaces", "spacer_1", "active_window" ]
+center = [ "taskbar", "spacer_1", "active_window" ]
 concave_edge_corners = true
-end = [ "media", "spacer_1", "tray", "notifications", "network", "volume", "session" ]
+end = [ "media", "spacer_1", "tray", "notifications", "network", "volume", "battery", "session" ]
 margin_edge = 0
 margin_ends = 0
 radius_bottom_left = 12
@@ -140,3 +140,12 @@ capsule_fill = "on_primary"
 inactive_pill_size = 1.0
 pill_scale = 0.80
 show_labels = false
+
+# perso : workspaces avec nombre de fenetres (remplace le widget "workspaces")
+[widget.taskbar]
+type = "taskbar"
+group_by_workspace = true
+workspace_group_content = "count"
+
+[widget.battery]
+type = "battery"

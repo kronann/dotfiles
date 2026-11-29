@@ -12,6 +12,7 @@ reperes par un commentaire `perso`.
   dans `/etc/default/limine` (`KERNEL_CMDLINE[default]`), puis `sudo limine-update`.
   Sans lui, `intel_backlight` change de valeur mais pas l'ecran.
 - **Batterie** : `asusctl battery limit 80`
+- **EPP asusd** : ROG Control Center, "EPP for Balanced Policy" = `Power` (`profile_balanced_epp` dans `/etc/asusd/asusd.ron`). Le profil Quiet n'est pas disponible : au reveil, asusd applique Balanced et remettait le CPU en `balance_power`.
 - **Paquets** : `sudo pacman -S ttf-firacode-nerd yazi zed neovide tesseract tesseract-data-{eng,fra,jpn} gpu-screen-recorder`
 - **Plugins yazi** : `ya pkg install`
 - **nvm** : installer fisher, puis `fisher update` (lit `fish_plugins`)

@@ -4,11 +4,11 @@
 
 hl.config({
     input = {
-        -- Clavier JIS + FR + ergol + US. Bascule : Alt+Shift
+        -- Clavier JIS + FR + ergol + US. Bascule : Alt+Space (binds.lua)
         -- (Super+Space est pris par le launcher Noctalia).
         kb_layout  = "jp,fr,fr(ergol),us",
         kb_variant = ",,,",
-        kb_options = "grp:alt_shift_toggle",
+        kb_options = "",
         numlock_by_default = true,
         repeat_delay = 250,
         repeat_rate  = 35,

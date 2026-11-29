@@ -29,5 +29,5 @@ reperes par un commentaire `perso`.
   `unset GBM_BACKEND` dans `dot_config/uwsm/env`.
 - Ne pas remettre les variables NVIDIA de l'ancienne config (`GBM_BACKEND`,
   `LIBVA_DRIVER_NAME=nvidia`, `WLR_DRM_NO_ATOMIC`...) : le bureau tourne sur l'iGPU Intel.
-- Le mot de passe sudo se tape avec la disposition active (Alt+Shift pour basculer
+- Le mot de passe sudo se tape avec la disposition active (Alt+Espace pour basculer
   jp / fr / ergol / us).

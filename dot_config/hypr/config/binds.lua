@@ -23,6 +23,8 @@ hl.bind("XF86Launch2", hl.dsp.exec_cmd(launchPrefix .. "rog-control-center"), { 
 hl.bind("XF86Launch3", hl.dsp.exec_cmd(launchPrefix .. "rog-control-center"), { description = "ROG Control Center (touche M4)" })
 hl.bind("XF86Launch4", hl.dsp.exec_cmd(launchPrefix .. "rog-control-center"), { description = "ROG Control Center (touche M4)" })
 
+hl.bind("ALT + Space", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), { locked = true, description = "Disposition clavier suivante" })
+
 -- 2. Noctalia
 hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"), { release = true, description = "Lanceur (tap Super)" })
 hl.bind("SUPER + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"), { description = "Lanceur" })

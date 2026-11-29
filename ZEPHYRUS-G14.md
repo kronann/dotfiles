@@ -12,9 +12,15 @@ reperes par un commentaire `perso`.
   dans `/etc/default/limine` (`KERNEL_CMDLINE[default]`), puis `sudo limine-update`.
   Sans lui, `intel_backlight` change de valeur mais pas l'ecran.
 - **Batterie** : `asusctl battery limit 80`
-- **Police kitty** : `sudo pacman -S ttf-firacode-nerd`
+- **Paquets** : `sudo pacman -S ttf-firacode-nerd yazi zed neovide tesseract tesseract-data-{eng,fra,jpn} gpu-screen-recorder`
+- **Plugins yazi** : `ya pkg install`
+- **nvm** : installer fisher, puis `fisher update` (lit `fish_plugins`)
 - **Navigateur par defaut** : `env -u BROWSER xdg-settings set default-web-browser brave-browser.desktop`
-- **Plugin Noctalia Keymap** : `noctalia msg plugins enable blackbartblues/keymap`
+- **Plugins Noctalia** : `noctalia msg plugins enable blackbartblues/keymap`
+  et `noctalia msg plugins enable noctalia/screen_recorder`
+- **Reglages de l'interface Noctalia** : `dot_local/state/noctalia/settings.toml`,
+  a copier dans `~/.local/state/noctalia/` avec Noctalia ferme (il reecrit ce fichier).
+- **fish** : l'ancienne config complete (starship, nnn, z) est sur `main`.
 
 ## Pieges connus
 

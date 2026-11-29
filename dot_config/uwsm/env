@@ -17,3 +17,7 @@ export XCURSOR_SIZE=24
 # perso : /etc/profile.d/Hyprland.sh (cachyos-hypr-noctalia) force GBM_BACKEND=nvidia-drm
 # car il ne detecte pas le driver Intel "xe" (Panther Lake). Le bureau tourne sur l'iGPU.
 unset GBM_BACKEND
+
+# perso : session graphique seulement (TTY/SSH gardent leur editeur)
+export EDITOR=neovide
+export VISUAL=neovide

@@ -3,7 +3,7 @@
 TERMINAL     = "kitty"
 FILE_MANAGER = "dolphin"
 BROWSER      = "brave"
-EDITOR       = "kitty -e micro"
+EDITOR       = "neovide"
 CALCULATOR   = "gnome-calculator"
 
 -- Monitors

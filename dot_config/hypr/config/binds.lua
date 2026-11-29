@@ -27,7 +27,6 @@ hl.bind("ALT + Space", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"), { lo
 
 -- 2. Noctalia
 hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"), { release = true, description = "Lanceur (tap Super)" })
-hl.bind("SUPER + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"), { description = "Lanceur" })
 hl.bind("SUPER + period", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo"), { description = "Emojis" })
 hl.bind("SUPER + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard"), { description = "Historique presse-papiers" })
 hl.bind("SUPER + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center notifications"), { description = "Notifications" })

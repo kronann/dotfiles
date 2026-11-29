@@ -9,7 +9,7 @@ local launchPrefix = "uwsm app -- "
 
 -- 1. Applications
 hl.bind("SUPER + Return", hl.dsp.exec_cmd(launchPrefix .. TERMINAL), { description = "Terminal (kitty)" })
-hl.bind("F12", hl.dsp.workspace.toggle_special("dropterm"), { description = "Terminal deroulant (guake)" })
+hl.bind("F12", hl.dsp.exec_cmd("kitten quick-access-terminal"), { description = "Terminal deroulant (guake)" })
 hl.bind("SUPER + B", hl.dsp.exec_cmd(launchPrefix .. BROWSER), { description = "Navigateur (Brave)" })
 hl.bind("SUPER + W", hl.dsp.exec_cmd(launchPrefix .. BROWSER), { description = "Navigateur (Brave)" })
 hl.bind("SUPER + E", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e yazi"), { description = "Fichiers (yazi)" })

@@ -17,6 +17,12 @@ end
 -- perso : Super+Echap = verrouiller (comme avant), Super+Suppr = tuer de force la fenetre active, Alt+F4 = fermer
 hl.bind(mainMod .. " + Escape",         hl.dsp.exec_cmd(noctCall .. "session lock"))
 hl.bind(mainMod .. " + Delete",         hl.dsp.window.kill())
+-- perso : Ctrl+Alt+Suppr = menu d'extinction, Ctrl+Shift+Super+Suppr = eteindre directement
+hl.bind("CONTROL + ALT + Delete",                hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
+hl.bind("CONTROL + SHIFT + " .. mainMod .. " + Delete", hl.dsp.exec_cmd(noctCall .. "session shutdown"))
+-- perso : F12 = afficher/masquer le scratchpad, Super+/ = cheatsheet des raccourcis (plugin Keymap)
+hl.bind("F12",                          hl.dsp.workspace.toggle_special())
+hl.bind(mainMod .. " + slash",          hl.dsp.exec_cmd(noctCall .. "panel-toggle blackbartblues/keymap:panel"))
 hl.bind("ALT + F4",                     hl.dsp.window.close())
 -- perso : touche ROG / M4 = rog-control-center (le code exact varie selon le modele ASUS)
 for _, k in ipairs({ "XF86Launch1", "XF86Launch2", "XF86Launch3", "XF86Launch4" }) do

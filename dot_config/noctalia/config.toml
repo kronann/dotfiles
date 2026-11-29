@@ -167,7 +167,7 @@ enabled = true
 timeout = 900
 
 # perso : power-saver sur batterie, performance sur secteur. "Quiet" (asusd) n'existe pas
-# sur ce modele ; sleep 3 = passer apres asusd, qui change aussi le profil au branchement.
+# sur ce modele ; le script attend 8 s pour passer apres asusd, qui change aussi le profil au branchement.
 [hooks]
 started = [ "~/.config/noctalia/power-profile.sh" ]
 battery_charging = [ "~/.config/noctalia/power-profile.sh" ]

@@ -57,6 +57,17 @@ hl.config({ misc = { middle_click_paste = true } })
 hl.workspace_rule({ workspace = "4", monitor = MONITOR1, persistent = true })
 hl.workspace_rule({ workspace = "5", monitor = MONITOR1, persistent = true })
 
+-- Terminal deroulant (F12, facon guake) : workspace special "dropterm" qui lance
+-- un kitty a sa creation ; la fenetre flotte en haut, pleine largeur, 50% hauteur.
+hl.workspace_rule({ workspace = "special:dropterm", on_created_empty = "uwsm app -- kitty --class kitty-dropdown" })
+hl.window_rule({
+    name  = "kitty-dropdown",
+    match = { class = "^(kitty-dropdown)$" },
+    float = true,
+    size  = { "monitor_w*0.98", "monitor_h*0.5" },
+    move  = { "monitor_w*0.01", "monitor_h*0.03" },
+})
+
 -- Brave toujours sur le workspace 2
 hl.window_rule({ name = "brave-workspace", match = { class = "^(brave-browser)$" }, workspace = "2" })
 

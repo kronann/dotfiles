@@ -16,3 +16,12 @@ hl.config({
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 -- perso : meme action que Super+D ; le geste natif "fullscreen"/"maximize" faisait disparaitre la barre
 hl.gesture({ fingers = 3, direction = "up", action = function() hl.dispatch(hl.dsp.window.fullscreen({ mode = 1 })) end })
+-- perso : plugin hyprtasking (hyprpm), vue d'ensemble ; sans effet si le plugin n'est pas charge
+hl.gesture({ fingers = 3, direction = "down", action = function()
+    local ht = hl.plugin.hyprtasking
+    if ht then ht.toggle("cursor") end
+end })
+-- les gestes du plugin interceptent tous les swipes 3 doigts : coupes (option connue seulement si le plugin est charge)
+if hl.plugin.hyprtasking then
+    hl.config({ plugin = { hyprtasking = { gestures = { enabled = false }, grid = { rows = 2, cols = 3 } } } })
+end

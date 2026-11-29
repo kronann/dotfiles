@@ -14,6 +14,7 @@ reperes par un commentaire `perso`.
 - **Batterie** : `asusctl battery limit 80`
 - **EPP asusd** : ROG Control Center, "EPP for Balanced Policy" = `Power` (`profile_balanced_epp` dans `/etc/asusd/asusd.ron`). Le profil Quiet n'est pas disponible : au reveil, asusd applique Balanced et remettait le CPU en `balance_power`.
 - **Paquets** : `sudo pacman -S ttf-firacode-nerd yazi zed neovide tesseract tesseract-data-{eng,fra,jpn} gpu-screen-recorder`
+- **Plugin Hyprland** : `sudo pacman -S hyprpm`, puis `hyprpm update`, `hyprpm add https://github.com/raybbian/hyprtasking`, `hyprpm enable hyprtasking`. Relancer `hyprpm update` apres chaque mise a jour de Hyprland.
 - **Plugins yazi** : `ya pkg install`
 - **nvm** : installer fisher, puis `fisher update` (lit `fish_plugins`)
 - **Navigateur par defaut** : `env -u BROWSER xdg-settings set default-web-browser brave-browser.desktop`

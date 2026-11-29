@@ -14,9 +14,9 @@ end
 ---------------------------
 
 -- Window manipulation
--- perso : Super+Echap = verrouiller (comme avant), kill deplace sur Super+Shift+Echap, Alt+F4 = fermer
+-- perso : Super+Echap = verrouiller (comme avant), Super+Suppr = tuer de force la fenetre active, Alt+F4 = fermer
 hl.bind(mainMod .. " + Escape",         hl.dsp.exec_cmd(noctCall .. "session lock"))
-hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("hyprctl kill"))
+hl.bind(mainMod .. " + Delete",         hl.dsp.window.kill())
 hl.bind("ALT + F4",                     hl.dsp.window.close())
 -- perso : Super+Ctrl+Echap = verrouiller puis mise en veille (comme avant)
 hl.bind(mainMod .. " + CONTROL + Escape", hl.dsp.exec_cmd(noctCall .. "session lock-and-suspend"), { locked = true })

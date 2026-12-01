@@ -65,6 +65,9 @@ end
 -- Brave toujours sur le workspace 2
 hl.window_rule({ name = "brave-workspace", match = { class = "^(brave-browser)$" }, workspace = "2" })
 
+-- Brave : defilement touchpad ralenti (bug de scroll) ; les autres applis gardent scroll_factor
+hl.window_rule({ name = "brave-scroll", match = { class = "^(brave-browser)$" }, scroll_touchpad = 0.1 })
+
 -- Ecran interne OLED 2880x1800@120, scale 1.875 (CachyOS mettait 2 en auto)
 -- place sous l'externe, centre : x = (3840/1.25 - 2880/1.875) / 2, y = 2160/1.25
 hl.monitor({ output = "eDP-1", mode = "2880x1800@120", position = "768x1728", scale = 1.875 })

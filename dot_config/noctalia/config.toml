@@ -177,3 +177,7 @@ battery_discharging = [ "~/.config/noctalia/power-profile.sh" ]
 # perso : luminosite de l ecran externe (DDC/CI)
 [brightness]
 enable_ddcutil = true
+
+# perso : fcitx5 reactive son clavier a chaque focus, Noctalia croyait a un changement de disposition
+[osd.kinds]
+keyboard_layout = false

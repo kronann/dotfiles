@@ -33,8 +33,10 @@ hl.bind("SUPER + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center no
 hl.bind("SUPER + X", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"), { description = "Centre de controle" })
 hl.bind("SUPER + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle"), { description = "Parametres Noctalia" })
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"), { description = "Fond d'ecran" })
-hl.bind("SUPER + CONTROL + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle ishan0121/wallpaper-deck:picker"), { description = "Wallpaper Deck (local + Wallhaven)" })
 hl.bind("SUPER + Tab", hl.dsp.exec_cmd(noctCall .. "window-switcher"), { description = "Selecteur de fenetres" })
+hl.bind("SUPER + CONTROL + W", hl.dsp.exec_cmd(noctCall ..
+"panel-toggle noctalia/wallhaven:browser"), { description =
+ "Fonds d'ecran Wallhaven (internet)" })
 hl.bind("SUPER + slash", hl.dsp.exec_cmd(noctCall .. "panel-toggle blackbartblues/keymap:panel"), { description = "Cheatsheet des raccourcis" })
 
 -- 3. Fenetres

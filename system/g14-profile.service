@@ -1,0 +1,12 @@
+[Unit]
+Description=Profil ASUS du G14 (quiet/performance)
+After=asusd.service power-profiles-daemon.service
+
+[Service]
+Type=oneshot
+# asusd et le firmware remettent un profil juste apres le branchement : on passe apres eux
+ExecStartPre=/usr/bin/sleep 3
+ExecStart=/usr/local/bin/g14-profile reapply
+
+[Install]
+WantedBy=multi-user.target

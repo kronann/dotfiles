@@ -1,0 +1,20 @@
+#!/bin/sh
+# Profil ASUS du G14 (Panther Lake) : quiet par defaut, performance pour jouer.
+# Contournement de https://github.com/OpenGamingCollective/asusctl/issues/387 :
+# le profil commun cache quiet, et asusd boucle en balanced -> on ecrit dans chaque pilote.
+# usage : g14-profile quiet|performance|toggle|reapply
+set -eu
+etat=/var/lib/g14-profile
+asus=$(grep -l '^asus-wmi$' /sys/class/platform-profile/*/name | xargs dirname)
+intel=$(grep -l '^SoC Power Slider$' /sys/class/platform-profile/*/name | xargs dirname)
+mode=$(cat "$etat" 2>/dev/null || echo quiet)
+case ${1:-reapply} in
+    quiet|performance) mode=$1 ;;
+    toggle) [ "$mode" = quiet ] && mode=performance || mode=quiet ;;
+    reapply) ;;
+    *) echo "usage: $0 quiet|performance|toggle|reapply" >&2; exit 1 ;;
+esac
+echo "$mode" > "$etat"
+echo "$mode" > "$asus/profile"
+echo performance > "$intel/profile"  # CPU reactif dans les deux modes ; seul le pilote ASUS change
+echo "$mode"

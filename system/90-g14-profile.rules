@@ -1,0 +1,2 @@
+# Reapplique le profil G14 a chaque branchement / debranchement du secteur
+SUBSYSTEM=="power_supply", KERNEL=="ACAD", ACTION=="change", RUN+="/usr/bin/systemctl --no-block restart g14-profile.service"

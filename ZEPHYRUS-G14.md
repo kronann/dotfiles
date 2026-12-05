@@ -11,6 +11,9 @@ reperes par un commentaire `perso`.
 - **Luminosite OLED** : parametre noyau `xe.enable_dpcd_backlight=1`
   dans `/etc/default/limine` (`KERNEL_CMDLINE[default]`), puis `sudo limine-update`.
   Sans lui, `intel_backlight` change de valeur mais pas l'ecran.
+- **Plymouth desactive** : `plymouth.enable=0` a la place de `splash` dans `KERNEL_CMDLINE[default]` de `/etc/default/limine`, puis `sudo limine-update`.
+  L'animation de demarrage se figeait parfois au chargement du pilote NVIDIA, et l'ecran de connexion
+  (greetd) attendait sa fermeture sans limite : PC bloque au demarrage.
 - **Batterie** : `asusctl battery limit 80`
 - **EPP asusd** : ROG Control Center, "EPP for Balanced Policy" = `Power` (`profile_balanced_epp` dans `/etc/asusd/asusd.ron`). Le profil Quiet n'est pas disponible : au reveil, asusd applique Balanced et remettait le CPU en `balance_power`.
 - **Paquets** : `sudo pacman -S ttf-firacode-nerd zoxide yazi zed neovide tesseract tesseract-data-{eng,fra,jpn} gpu-screen-recorder`

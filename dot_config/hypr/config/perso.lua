@@ -67,6 +67,8 @@ hl.window_rule({ name = "brave-workspace", match = { class = "^(brave-browser)$"
 
 -- Brave : defilement touchpad ralenti (bug de scroll) ; les autres applis gardent scroll_factor
 hl.window_rule({ name = "brave-scroll", match = { class = "^(brave-browser)$" }, scroll_touchpad = 0.1 })
+-- Brave toujours opaque, comme Firefox dans windowrules.lua (CachyOS met les fenetres a 95 %)
+hl.window_rule({ name = "brave-opaque", match = { class = "^(brave-browser)$" }, opacity = "1.0 override" })
 
 -- Ecran interne OLED 2880x1800@120, scale 1.875 (CachyOS mettait 2 en auto)
 -- place sous l'externe, centre : x = (3840/1.25 - 2880/1.875) / 2, y = 2160/1.25

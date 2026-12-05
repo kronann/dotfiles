@@ -13,7 +13,7 @@ reperes par un commentaire `perso`.
   Sans lui, `intel_backlight` change de valeur mais pas l'ecran.
 - **Batterie** : `asusctl battery limit 80`
 - **EPP asusd** : ROG Control Center, "EPP for Balanced Policy" = `Power` (`profile_balanced_epp` dans `/etc/asusd/asusd.ron`). Le profil Quiet n'est pas disponible : au reveil, asusd applique Balanced et remettait le CPU en `balance_power`.
-- **Paquets** : `sudo pacman -S ttf-firacode-nerd yazi zed neovide tesseract tesseract-data-{eng,fra,jpn} gpu-screen-recorder`
+- **Paquets** : `sudo pacman -S ttf-firacode-nerd zoxide yazi zed neovide tesseract tesseract-data-{eng,fra,jpn} gpu-screen-recorder`
 - **Plugin Hyprland** : `sudo pacman -S hyprpm`, puis `hyprpm update`, `hyprpm add https://github.com/raybbian/hyprtasking`, `hyprpm enable hyprtasking`. Relancer `hyprpm update` apres chaque mise a jour de Hyprland.
 - **Plugins yazi** : `ya pkg install`
 - **nvm** : installer fisher, puis `fisher update` (lit `fish_plugins`), puis `nvm install lts` et `set -U nvm_default_version lts` (`latest` peut installer une alpha ; sans version par defaut, npm vise `/usr/lib` et echoue)

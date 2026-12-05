@@ -23,6 +23,7 @@ reperes par un commentaire `perso`.
 - **Plugins yazi** : `ya pkg install`
 - **nvm** : installer fisher, puis `fisher update` (lit `fish_plugins`), puis `nvm install lts` et `set -U nvm_default_version lts` (`latest` peut installer une alpha ; sans version par defaut, npm vise `/usr/lib` et echoue)
 - **Navigateur par defaut** : `env -u BROWSER xdg-settings set default-web-browser brave-browser.desktop`
+- **Gestionnaire de fichiers par defaut** : `xdg-mime default dev.noctalia.luciole.desktop inode/directory`
 - **Plugins Noctalia** : `noctalia msg plugins enable blackbartblues/keymap`
   et `noctalia msg plugins enable noctalia/screen_recorder`
 - **Reglages de l'interface Noctalia** : `dot_local/state/noctalia/settings.toml`,

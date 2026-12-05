@@ -4,19 +4,19 @@ Name=Default
 # Layout
 Default Layout=jp-OADG109A
 # Default Input Method
-DefaultIM=keyboard-jp-OADG109A
+DefaultIM=mozc
 
 [Groups/0/Items/0]
 # Name
-Name=mozc
+Name=keyboard-jp-OADG109A
 # Layout
-Layout=
+# Layout=
 
 [Groups/0/Items/1]
 # Name
-Name=keyboard-jp-OADG109A
+Name=mozc
 # Layout
-Layout=
+# Layout=
 
 [GroupOrder]
 0=Default

@@ -19,6 +19,7 @@ reperes par un commentaire `perso`.
   ROG Control Center, Aura, etats d'alimentation). La barre Slash est deja eteinte en veille (`show_on_sleep: false`).
 - **EPP asusd** : ROG Control Center, "EPP for Balanced Policy" = `Power` (`profile_balanced_epp` dans `/etc/asusd/asusd.ron`). Le profil Quiet n'est pas disponible : au reveil, asusd applique Balanced et remettait le CPU en `balance_power`.
 - **Profil silencieux / performance** : `sudo ~/dotfiles/system/install.sh` (helper `g14-profile`, service, regle udev, sudoers, et asusd ne change plus de profil au branchement). Quiet par defaut, `Super+Shift+G` pour jouer. Ne plus choisir de profil dans Noctalia / ROG Control Center : Balanced fait boucler asusd (RTX reveillee, ventilos), Quiet est cache par le noyau ([asusctl #387](https://github.com/OpenGamingCollective/asusctl/issues/387)).
+- **Widget barre G14** (plugin local `greg/g14-profile` : mode + batterie, clic gauche = silencieux/perf, clic droit = 100 % une fois) : `noctalia msg plugins source add perso path ~/.config/noctalia/plugins-perso` puis `noctalia msg plugins enable greg/g14-profile`, et ajouter `greg/g14-profile:profile` a la barre.
 - **Paquets** : `sudo pacman -S ttf-firacode-nerd zoxide yazi zed neovide tesseract tesseract-data-{eng,fra,jpn} gpu-screen-recorder`
 - **Plugin Hyprland** : `sudo pacman -S hyprpm`, puis `hyprpm update`, `hyprpm add https://github.com/raybbian/hyprtasking`, `hyprpm enable hyprtasking`. Relancer `hyprpm update` apres chaque mise a jour de Hyprland.
 - **Plugins yazi** : `ya pkg install`

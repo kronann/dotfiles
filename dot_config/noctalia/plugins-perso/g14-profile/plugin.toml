@@ -1,0 +1,13 @@
+id = "greg/g14-profile"
+name = "G14 Profile"
+version = "0.1.0"
+plugin_api = 43
+author = "greg"
+license = "MIT"
+icon = "leaf"
+description = "Mode silencieux / performance du G14 (g14-profile). Clic pour basculer."
+dependencies = []
+
+[[widget]]
+id = "profile"
+entry = "widget.luau"

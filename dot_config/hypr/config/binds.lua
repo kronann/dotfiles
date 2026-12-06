@@ -37,7 +37,7 @@ hl.bind("SUPER + Tab", hl.dsp.exec_cmd(noctCall .. "window-switcher"), { descrip
 hl.bind("SUPER + CONTROL + W", hl.dsp.exec_cmd(noctCall ..
 "panel-toggle noctalia/wallhaven:browser"), { description =
  "Fonds d'ecran Wallhaven (internet)" })
-hl.bind("SUPER + slash", hl.dsp.exec_cmd(noctCall .. "panel-toggle blackbartblues/keymap:panel"), { description = "Cheatsheet des raccourcis" })
+hl.bind("SUPER + slash", hl.dsp.exec_cmd(noctCall .. "panel-toggle kenn/keybind-cheatsheet:cheatsheet"), { description = "Cheatsheet des raccourcis" })
 
 -- 3. Fenetres
 hl.bind("SUPER + Q", hl.dsp.window.close(), { description = "Fermer la fenetre" })

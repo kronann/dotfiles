@@ -101,7 +101,7 @@ hl.bind("SUPER + SHIFT + mouse_up", hl.dsp.window.move({ monitor = "-1" }), { de
 hl.bind("SUPER + SHIFT + mouse_down", hl.dsp.window.move({ monitor = "+1" }), { description = "Envoyer a l'ecran suivant (molette)" })
 
 -- 5. Captures
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(noctCall .. "screenshot-region --copy-to-clipboard --no-save-to-file --no-pipe-to-command"), { description = "Capture zone -> presse-papiers" })
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(noctCall .. "screenshot-region --copy-to-clipboard --save-to-file --no-pipe-to-command"), { description = "Capture zone -> presse-papiers + fichier" })
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(noctCall .. "screenshot-region --pipe-to-command --no-copy-to-clipboard --no-save-to-file"), { description = "Capture zone -> annoter (swash)" })
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd([[sh -c 'g=$(slurp) || exit; grim -g "$g" - | tesseract stdin stdout -l eng+fra+jpn 2>/dev/null | wl-copy']]), { description = "OCR zone -> texte copie" })
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"), { description = "Selecteur de couleur" })
